@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { mandapWeddingData } from '../data/weddingData';
 import { MandapDivider } from './MandapDivider';
-import { Calendar, Clock, MapPin, CalendarPlus, Check } from 'lucide-react';
+import { Calendar, Clock, MapPin, CalendarPlus, X } from 'lucide-react';
 
 export const MandapHero: React.FC = () => {
   const { weddingTimestamp } = mandapWeddingData;
@@ -20,7 +20,15 @@ export const MandapHero: React.FC = () => {
     isPast: false,
   });
 
-  const [calendarDownloaded, setCalendarDownloaded] = useState(false);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+    'Devika & Jeevan Wedding Ceremony (ദേവിക & ജീവൻ വിവാഹം)'
+  )}&dates=20261212T033000Z/20261212T093000Z&details=${encodeURIComponent(
+    'The sacred wedding ceremony (താലികെട്ട്) of Devika S. Nair & Jeevan Sarathi.\n\nMuhurtham: 12:05 PM – 12:45 PM (പകൽ 12.05 നും 12.45 നും മധ്യേ)\nGuest Reception: 9:00 AM (രാവിലെ 9.00)\n\nVenue: Rajashree Convention Centre, Ariyottukonam, Pothencode, Thiruvananthapuram\n\nInvitation: https://devikawedsjeevan.vercel.app/'
+  )}&location=${encodeURIComponent(
+    'Rajashree Convention Centre, Ariyottukonam, Pothencode, Thiruvananthapuram'
+  )}`;
 
   useEffect(() => {
     const calculateCountdown = () => {
@@ -42,37 +50,6 @@ export const MandapHero: React.FC = () => {
     const interval = setInterval(calculateCountdown, 1000);
     return () => clearInterval(interval);
   }, [weddingTimestamp]);
-
-  const handleDownloadICS = () => {
-    const title = 'Devika & Jeevan Wedding Ceremony';
-    const description = 'The sacred wedding ceremony of Devika S. Nair and Jeevan Sarathi at Rajashree Convention Centre, Pothencode.';
-    const location = 'Rajashree Convention Centre, Ariyottukonam, Pothencode, Thiruvananthapuram';
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Mandap Dark Red Invitation//EN',
-      'BEGIN:VEVENT',
-      `SUMMARY:${title}`,
-      `DESCRIPTION:${description}`,
-      `LOCATION:${location}`,
-      'DTSTART:20261212T090000',
-      'DTEND:20261212T150000',
-      'STATUS:CONFIRMED',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
-
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
-    link.setAttribute('download', 'Devika-Jeevan-Wedding.ics');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setCalendarDownloaded(true);
-    setTimeout(() => setCalendarDownloaded(false), 3000);
-  };
 
   return (
     <section id="hero" className="relative pt-6 pb-16 px-4 text-center">
@@ -203,23 +180,93 @@ export const MandapHero: React.FC = () => {
         {/* Add to Calendar Button */}
         <div className="mt-6">
           <button
-            onClick={handleDownloadICS}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#f2c06e]/40 bg-[#4f070b]/60 hover:bg-[#4f070b] text-[#f6e3c1] text-xs font-sans font-semibold tracking-wider uppercase transition-all shadow-md hover:border-[#f2c06e]"
+            onClick={() => setShowCalendarModal(true)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#f2c06e]/40 bg-[#4f070b]/60 hover:bg-[#4f070b] text-[#f6e3c1] text-xs font-sans font-semibold tracking-wider uppercase transition-all shadow-md hover:border-[#f2c06e] active:scale-95"
           >
-            {calendarDownloaded ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-green-400" />
-                <span>Added to Calendar</span>
-              </>
-            ) : (
-              <>
-                <CalendarPlus className="w-3.5 h-3.5 text-[#f2c06e]" />
-                <span>Add to My Calendar</span>
-              </>
-            )}
+            <CalendarPlus className="w-3.5 h-3.5 text-[#f2c06e]" />
+            <span>Add to My Calendar</span>
           </button>
         </div>
       </div>
+
+      {/* Calendar Choice Modal */}
+      {showCalendarModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in"
+          onClick={() => setShowCalendarModal(false)}
+        >
+          <div
+            className="relative w-full max-w-sm mandap-card-bg border-2 border-[#f2c06e]/50 rounded-3xl p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              onClick={() => setShowCalendarModal(false)}
+              className="absolute top-4 right-4 text-[#ffdfaf]/60 hover:text-[#f2c06e] p-1.5 rounded-full transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <span className="text-[11px] font-sans tracking-widest text-[#f2c06e] uppercase block font-semibold">
+              Save The Date
+            </span>
+            <h3 className="font-viaoda text-2xl text-[#fdf4e4] mt-1 mb-1">
+              Add to Calendar
+            </h3>
+            <p className="text-xs font-sans text-[#ffdfaf]/75 mb-6">
+              Select your calendar app to open and save the wedding reminder directly:
+            </p>
+
+            <div className="space-y-3">
+              {/* Google Calendar Link (Opens Google Calendar app / web directly) */}
+              <a
+                href={googleCalendarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowCalendarModal(false)}
+                className="w-full flex items-center justify-between py-3.5 px-4 rounded-2xl bg-[#f2c06e]/20 hover:bg-[#f2c06e]/30 border border-[#f2c06e]/50 text-[#fdf4e4] font-sans font-semibold text-xs transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md group text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Calendar className="w-4 h-4 text-[#4285F4]" />
+                  </div>
+                  <div>
+                    <span className="block font-bold text-sm text-[#fdf4e4]">Google Calendar</span>
+                    <span className="block text-[11px] text-[#ffdfaf]/70 font-normal">Direct for Android, Gmail & Web</span>
+                  </div>
+                </div>
+                <span className="text-[11px] text-[#f2c06e] group-hover:translate-x-0.5 transition-transform font-bold">→</span>
+              </a>
+
+              {/* Apple Calendar Link (Directly triggers iOS native Calendar add sheet) */}
+              <a
+                href="/devika-jeevan-wedding.ics"
+                onClick={() => setShowCalendarModal(false)}
+                className="w-full flex items-center justify-between py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-[#fdf4e4] font-sans font-semibold text-xs transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md group text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-sm text-sm">
+                    📅
+                  </div>
+                  <div>
+                    <span className="block font-bold text-sm text-[#fdf4e4]">Apple Calendar</span>
+                    <span className="block text-[11px] text-[#ffdfaf]/70 font-normal">Direct for iPhone, iPad & Mac</span>
+                  </div>
+                </div>
+                <span className="text-[11px] text-[#f2c06e] group-hover:translate-x-0.5 transition-transform font-bold">→</span>
+              </a>
+            </div>
+
+            <button
+              onClick={() => setShowCalendarModal(false)}
+              className="mt-5 text-xs font-sans text-[#ffdfaf]/60 hover:text-[#f2c06e] transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

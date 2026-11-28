@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Devika Jeevan Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-devika-jeevan-20261212@devikawedsjeevan.vercel.app
+DTSTAMP:20261128T000000Z
+SUMMARY:Devika & Jeevan Wedding Ceremony
+DESCRIPTION:The sacred wedding ceremony (താലികെട്ട്) of Devika S. Nair and Jeevan Sarathi.\n\nMuhurtham: 12:05 PM – 12:45 PM (പകൽ 12.05 നും 12.45 നും മധ്യേ)\nGuest Reception: 9:00 AM (രാവിലെ 9.00)\n\nVenue: Rajashree Convention Centre, Ariyottukonam, Pothencode, Thiruvananthapuram
+LOCATION:Rajashree Convention Centre, Ariyottukonam, Pothencode, Thiruvananthapuram
+DTSTART:20261212T033000Z
+DTEND:20261212T093000Z
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-PT24H
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Devika & Jeevan Wedding Ceremony Tomorrow!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
