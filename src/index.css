@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #260204;
+    color: #f6e3c1;
+    overflow-x: hidden;
+  }
+}
+
+/* Royal Mandap Dark Red Velvet Background */
+.mandap-bg {
+  background: radial-gradient(circle at 50% 20%, #4a070a 0%, #300305 45%, #1a0102 100%);
+}
+
+.mandap-card-bg {
+  background: linear-gradient(180deg, #44070a 0%, #330406 50%, #260204 100%);
+  border: 1px solid rgba(242, 192, 110, 0.28);
+}
+
+.mandap-surface {
+  background: rgba(58, 6, 9, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 192, 110, 0.2);
+}
+
+/* Subtle Indian Mandap Damask / Floral Pattern */
+.mandap-pattern {
+  background-color: #2e0407;
+  background-image: 
+    radial-gradient(circle at center, rgba(242, 192, 110, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at center, rgba(141, 28, 24, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Gold Foil Text */
+.gold-foil-text {
+  background: linear-gradient(135deg, #fdf4e4 0%, #f2c06e 35%, #ffdfaf 70%, #d4a250 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-border {
+  border-image: linear-gradient(135deg, #f2c06e 0%, #fff0d4 40%, #c48d35 100%) 1;
+}
+
+/* Gold Seal Button */
+.gold-seal-btn {
+  background: radial-gradient(circle at 30% 30%, #f6e3c1 0%, #f2c06e 45%, #b88628 100%);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(242, 192, 110, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(110, 65, 8, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #260204;
+}
+::-webkit-scrollbar-thumb {
+  background: #761214;
+  border-radius: 4px;
+  border: 1px solid rgba(242, 192, 110, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f2c06e;
+}

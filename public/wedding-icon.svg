@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <circle cx="50" cy="50" r="46" fill="#F8F5ED" stroke="#B18A50" stroke-width="2.5"/>
+  <circle cx="50" cy="50" r="41" fill="none" stroke="#B18A50" stroke-width="1" stroke-dasharray="2 3"/>
+  <!-- Traditional Nilavilakku (Auspicious Kerala Lamp) motif -->
+  <path d="M50 18 L50 35 M46 35 L54 35 L52 46 L48 46 Z M40 54 C40 48 60 48 60 54 L62 60 C62 65 38 65 38 60 Z M46 60 L46 76 L36 82 L64 82 L54 76 L54 60 Z" fill="#B18A50"/>
+  <!-- Golden Flame -->
+  <path d="M50 14 C47 20 48 24 50 25 C52 24 53 20 50 14 Z" fill="#E6A817"/>
+  <circle cx="50" cy="19" r="1.5" fill="#FFEAA7"/>
+</svg>
