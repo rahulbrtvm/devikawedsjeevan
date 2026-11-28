@@ -128,10 +128,6 @@ export const MandapCeremonies: React.FC = () => {
                 </div>
               </div>
             </div>
-
-            <p className="text-[11px] font-malayalam text-[#f2c06e] italic mt-4 pt-3 border-t border-[#f2c06e]/20">
-              സ്നേഹോപചാരങ്ങളോടെ : ഗൗതം. എസ്. നായർ
-            </p>
           </div>
         </div>
       </div>
