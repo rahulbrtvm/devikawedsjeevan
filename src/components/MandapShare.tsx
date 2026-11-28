@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MandapDivider } from './MandapDivider';
-import { Copy, Check, Share2, Instagram } from 'lucide-react';
+import { Copy, Check, Instagram } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const MandapShare: React.FC = () => {
@@ -64,24 +64,6 @@ export const MandapShare: React.FC = () => {
     });
 
     setTimeout(() => setCopied(false), 3000);
-  };
-
-  // Native Web Share API if available
-  const handleNativeShare = async () => {
-    const url = getShareUrl();
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Devika & Jeevan Wedding Invitation',
-          text: 'You are cordially invited to celebrate the wedding of Devika & Jeevan!',
-          url,
-        });
-      } catch {
-        // User cancelled or share failed silently
-      }
-    } else {
-      handleCopyLink();
-    }
   };
 
   return (
@@ -157,17 +139,6 @@ export const MandapShare: React.FC = () => {
               ✓ Instagram story caption & link copied to clipboard!
             </div>
           )}
-
-          {/* Mobile Native Share Trigger (if supported) */}
-          <div className="mt-4 pt-3 border-t border-[#f2c06e]/20">
-            <button
-              onClick={handleNativeShare}
-              className="inline-flex items-center gap-1.5 text-xs font-sans text-[#ffdfaf]/80 hover:text-[#f2c06e] transition-colors"
-            >
-              <Share2 className="w-3.5 h-3.5 text-[#f2c06e]" />
-              <span>More sharing options</span>
-            </button>
-          </div>
         </div>
       </div>
     </section>
