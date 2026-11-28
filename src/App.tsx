@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { MandapEnvelopeCover } from './components/MandapEnvelopeCover';
 import { MandapHero } from './components/MandapHero';
 import { MandapCouple } from './components/MandapCouple';
@@ -7,43 +7,16 @@ import { MandapVenue } from './components/MandapVenue';
 import { MandapShare } from './components/MandapShare';
 import { MandapFooter } from './components/MandapFooter';
 import { MandapBottomNav } from './components/MandapBottomNav';
-import { mandapWeddingData } from './data/weddingData';
 
 export const App: React.FC = () => {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
-  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  useEffect(() => {
-    if (audioRef.current) {
-      if (isPlayingMusic) {
-        audioRef.current.play().catch(() => {});
-      } else {
-        audioRef.current.pause();
-      }
-    }
-  }, [isPlayingMusic]);
 
   const handleOpenEnvelope = () => {
     setIsEnvelopeOpen(true);
-    // Start auspicious music when invitation envelope is opened
-    setIsPlayingMusic(true);
-  };
-
-  const toggleMusic = () => {
-    setIsPlayingMusic(!isPlayingMusic);
   };
 
   return (
     <div className="min-h-screen bg-[#1c0103] text-[#f6e3c1] font-sans antialiased relative selection:bg-[#f2c06e]/30 selection:text-[#fdf4e4]">
-      {/* Background Audio */}
-      <audio
-        ref={audioRef}
-        src={mandapWeddingData.music.url}
-        loop
-        preload="auto"
-      />
-
       {/* Interactive Envelope Cover (ChungDoi Mandap-DarkRed initial opening) */}
       {!isEnvelopeOpen && (
         <MandapEnvelopeCover onOpen={handleOpenEnvelope} />
@@ -77,10 +50,7 @@ export const App: React.FC = () => {
           <MandapFooter />
 
           {/* Sticky Bottom Navigation Bar */}
-          <MandapBottomNav
-            isPlaying={isPlayingMusic}
-            onToggleMusic={toggleMusic}
-          />
+          <MandapBottomNav />
         </div>
       </div>
     </div>
