@@ -8,7 +8,10 @@ export const MandapShare: React.FC = () => {
   const [igCopied, setIgCopied] = useState(false);
 
   const getShareUrl = () => {
-    return typeof window !== 'undefined' ? window.location.href : 'http://localhost:3000/';
+    if (typeof window !== 'undefined' && window.location.origin) {
+      return `${window.location.origin}/`;
+    }
+    return 'https://devikawedsjeevan.vercel.app/';
   };
 
   const shareText = "✨ Devika & Jeevan are getting married! 💍\n\nYou are cordially invited to celebrate our wedding ceremony on Saturday, December 12, 2026 at Rajashree Convention Centre, Pothencode.\n\nClick to view our digital wedding invitation:\n";
